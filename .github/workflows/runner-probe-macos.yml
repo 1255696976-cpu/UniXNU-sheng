@@ -1,8 +1,8 @@
-name: macos runner probe
+﻿name: macos runner probe
 on: workflow_dispatch
 jobs:
   probe:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 5
     steps:
       - run: sw_vers
