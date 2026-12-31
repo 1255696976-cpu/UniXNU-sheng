@@ -281,6 +281,16 @@ jobs:
             echo ">>> DONE rc=$rc $(date -u +%H:%M:%S): $*"
             return "$rc"
           }
+          # Homebrew dropped Intel bottles after 2026-09; pin core to last Intel-bottle commit.
+          export HOMEBREW_NO_INSTALL_FROM_API=1
+          CORE_REPO="$(brew --prefix)/Library/Taps/homebrew/homebrew-core"
+          mkdir -p "$CORE_REPO"
+          if [ ! -d "$CORE_REPO/.git" ]; then
+            git -C "$CORE_REPO" init -q
+            git -C "$CORE_REPO" remote add origin https://github.com/Homebrew/homebrew-core.git
+          fi
+          git -C "$CORE_REPO" fetch -q --depth=1 origin fbb6990e8a9d2d0409e14eb9d0c6d728ddf4b1ab
+          git -C "$CORE_REPO" checkout -q FETCH_HEAD
           run_timeout 600 brew install dtc llvm lld cmake mtools ninja bison pkgconf unifdef zstd openssl@3 glslang
           run_timeout 300 brew install rustup
           run_timeout 300 brew install blacktop/tap/ipsw
