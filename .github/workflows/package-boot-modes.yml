@@ -493,6 +493,7 @@ jobs:
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
 
       - name: images
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: images-${{ inputs.boot_mode }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}${{ inputs.ram == 'all' && '' || format('-{0}', inputs.ram) }}
